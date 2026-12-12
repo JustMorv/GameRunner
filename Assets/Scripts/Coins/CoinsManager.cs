@@ -21,7 +21,7 @@ public class CoinsManager : MonoBehaviour
     {
         coins = coins + 1;
         UpdateCoins();
-        
+
     }
 
     public void UpdateCoins()

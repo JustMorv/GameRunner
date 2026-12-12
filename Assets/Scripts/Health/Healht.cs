@@ -1,17 +1,19 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Healht : MonoBehaviour
 {
 
     [SerializeField] Slider healhtSlider;
-    [SerializeField] float maxHealth  = 100f;
+    [SerializeField] float maxHealth = 100f;
     Animator animator;
     [SerializeField] Movement movement;
 
     float currenHealh;
     bool isDead = false;
 
+    [SerializeField] GameObject fonPanel;
 
 
     void Start()
@@ -23,13 +25,17 @@ public class Healht : MonoBehaviour
 
 
         animator = GetComponent<Animator>();
+        fonPanel.SetActive(false);
+
+        
     }
-   public void TakeDamege(float damege)
+    public void TakeDamege(float damege)
     {
         if (isDead) return;
         currenHealh -= damege;
         UpdateHUD();
-        if (currenHealh <= 0) {
+        if (currenHealh <= 0)
+        {
             Die();
         }
 
@@ -52,5 +58,16 @@ public class Healht : MonoBehaviour
         animator.SetBool("isDead", true);
         movement.enabled = false;
 
+        fonPanel.SetActive(true);
+
+    }
+
+    public void GameRestart()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    public void GameExit()
+    {
+       Application.Quit();
     }
 }
